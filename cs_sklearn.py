@@ -22,7 +22,7 @@ def CSSK(h,const=5.0,noise=0.0000001):
     t = np.arange(Nt)
     w = np.arange(Nw)
     #F = np.sin(2 * np.pi * np.outer(t,w) / Nw)
-    F = (1/np.float(Nw))*np.sin(2.0*np.pi*np.outer(t,w)/np.float(Nw))
+    F = (1/float(Nw))*np.sin(2.0*np.pi*np.outer(t,w)/float(Nw))
 
     #omp_cv = OrthogonalMatchingPursuit(n_nonzero_coefs=n_nonzero_coefs)
     #omp_cv = OrthogonalMatchingPursuitCV(verbose=True,normalize=True)

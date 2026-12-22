@@ -29,14 +29,14 @@ def cqRealTime(real_time_file,dipole_direction,kick_strength,damp_const,cs=False
 
     if cs == True:
     # Reduce sample size
-        print "Reducing time sample size to 1000"
+        print("Reducing time sample size to 1000")
         if length > 1000:
             length = 1000
 
         # print warning if you override the defaults       
         if length > 1000:
-            print "Time series too long! CS will take FOREVER."
-            print "Reduce the size of your time series."
+            print("Time series too long! CS will take FOREVER.")
+            print("Reduce the size of your time series.")
 
     # choose which dipole axis you want
     if dipole_direction.lower() == 'x':
@@ -46,7 +46,7 @@ def cqRealTime(real_time_file,dipole_direction,kick_strength,damp_const,cs=False
     elif dipole_direction.lower() == 'z':
         direction = 4
     else:
-        print "Not a valid direction for the dipole! Try: x,y,z "
+        print("Not a valid direction for the dipole! Try: x,y,z ")
         sys.exit(0)
     
     t      = rt[:int(length),0] 
@@ -70,7 +70,7 @@ def cqRealTime(real_time_file,dipole_direction,kick_strength,damp_const,cs=False
         # do compressed sensing
         try:
             import cs
-        except ImportError, e:
+        except ImportError as e:
             cs = False
         fw_im = CS(z)
 
