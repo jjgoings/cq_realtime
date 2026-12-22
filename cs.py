@@ -17,7 +17,7 @@ def CS(h,const=5.0,noise=0.0000001):
     try:
         import cvxpy as cvx
     except ImportError as e:
-        print "You need CVXPY: http://www.cvxpy.org/"
+        print("You need CVXPY: http://www.cvxpy.org/")
         sys.exit()
 
     h = np.asarray(h, dtype=float)
@@ -34,7 +34,6 @@ def CS(h,const=5.0,noise=0.0000001):
     constraints = [cvx.norm(F*g - h,2) <= noise]
     prob = cvx.Problem(objective, constraints)
     prob.solve(solver='SCS',verbose=True)
-    g = np.asarray(g.value)
-    g = g[:,0]
+    g = np.asarray(g.value).flatten()
     return g
 
